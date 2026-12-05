@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Vorschau der Web-App im Geräterahmen: iPhone, iPad (hoch/quer) und MacBook.
+     /app/vorschau.html  zeigt /app/ (Team: Änderungen ansehen, Design wählen)
+     /test/rahmen.html   zeigt /test/ (W14: Testversion für Einsteller, ohne Design-Auswahl)
+     Auf Staging (staging.seeyourhorse.ch) zeigt sie den zuletzt gepushten Branch.
+     Alle Einstellungen stehen nur in der Adresse (?geraet=…&lage=…&design=…&thema=…),
+     der Link lässt sich also weitergeben. Logik in vorschau.js, Varianten in design-varianten.css.
+     Kopiert von scripts/pwa-bauen.sh. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <title>SeeYourHorse Vorschau</title>
+  <style>
+    :root { --bg: #E9E6DC; --karte: #FBFAF6; --text: #23261F; --leise: #6B6E63; --gruen: #46552F; --gruen-hell: #E3E7D6; --rand: #D8D4C6; --rahmen: #1E201B; --alu: #C3C5C9; --alu-dunkel: #9A9DA2; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: var(--bg); color: var(--text); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: flex; flex-direction: column; overflow: hidden; }
+    .leiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; padding: 10px 16px; background: var(--karte); border-bottom: 1px solid var(--rand); }
+    .marke { font-weight: 700; }
+    .marke small { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--gruen-hell); color: var(--gruen); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    .gruppe { display: flex; align-items: center; gap: 8px; }
+    .gruppe[hidden] { display: none; }
+    .gruppe > span { color: var(--leise); font-size: 13px; }
+    .seg { display: inline-flex; border: 1px solid var(--rand); border-radius: 8px; overflow: hidden; }
+    .seg button, .knopf { font: inherit; font-size: 13px; font-weight: 600; color: var(--leise); background: var(--karte); border: 0; padding: 7px 14px; min-height: 34px; cursor: pointer; }
+    .seg button + button { border-left: 1px solid var(--rand); }
+    .seg button[aria-pressed="true"] { background: var(--gruen-hell); color: var(--gruen); }
+    .seg button:focus-visible, .knopf:focus-visible { outline: 2px solid var(--gruen); outline-offset: -2px; }
+    .knopf { border: 1px solid var(--rand); border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; }
+    .stand { color: var(--leise); font-size: 12px; }
+    .buehne { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .geraet { flex: none; display: flex; flex-direction: column; align-items: center; transform-origin: center center; }
+    .bildschirm { background: var(--rahmen); padding: 14px; border-radius: 54px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    .geraet iframe { display: block; border: 0; border-radius: 40px; background: #F3F1EA; }
+    .geraet.ipad .bildschirm { border-radius: 36px; padding: 22px; }
+    .geraet.ipad iframe { border-radius: 16px; }
+    /* MacBook: schmaler Rand, Kamera oben, darunter das Unterteil mit Griffmulde */
+    .geraet.mac .bildschirm { position: relative; padding: 22px 16px 16px; border-radius: 22px 22px 6px 6px; box-shadow: 0 0 0 2px #3A3C38, 0 30px 70px rgba(0,0,0,.28); }
+    .geraet.mac .bildschirm::before { content: ""; position: absolute; top: 8px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #3A3D36; }
+    .geraet.mac iframe { border-radius: 4px; }
+    .sockel { display: none; }
+    .geraet.mac .sockel { display: block; position: relative; width: calc(100% + 140px); height: 22px; background: linear-gradient(var(--alu), var(--alu-dunkel)); border-radius: 2px 2px 18px 18px; box-shadow: 0 18px 30px rgba(0,0,0,.18); }
+    .geraet.mac .sockel::before { content: ""; position: absolute; top: 0; left: 50%; width: 180px; height: 9px; margin-left: -90px; background: var(--alu-dunkel); border-radius: 0 0 10px 10px; }
+    .hinweis { text-align: center; color: var(--leise); font-size: 12px; padding: 0 16px 10px; }
+    @media (prefers-reduced-motion: no-preference) { .geraet { transition: transform 200ms ease; } }
+  </style>
+</head>
+<body>
+  <div class="leiste">
+    <div class="marke">SeeYourHorse <small id="marke">Vorschau</small></div>
+    <div class="gruppe"><span>Gerät</span><div class="seg" role="group" aria-label="Gerät" id="w-geraet"></div></div>
+    <div class="gruppe" id="g-lage" hidden><span>Lage</span><div class="seg" role="group" aria-label="Lage" id="w-lage"></div></div>
+    <div class="gruppe" id="g-design" hidden><span>Design</span><div class="seg" role="group" aria-label="Design" id="w-design"></div></div>
+    <div class="gruppe" id="g-thema" hidden><span>Darstellung</span><div class="seg" role="group" aria-label="Darstellung" id="w-thema"></div></div>
+    <div class="gruppe">
+      <button type="button" class="knopf" id="neu-laden">Neu laden</button>
+      <a class="knopf" id="vollbild" href="./" target="_top">Ganzes Fenster</a>
+      <span class="stand" id="stand"></span>
+    </div>
+  </div>
+  <div class="buehne" id="buehne">
+    <div class="geraet iphone" id="geraet">
+      <div class="bildschirm"><iframe id="app" title="SeeYourHorse" src="./?im_rahmen=1" width="393" height="852"></iframe></div>
+      <div class="sockel" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="hinweis">Symbolische Ansicht im Browser. Aufbau wie auf dem Gerät, Bedienung mit Maus und Tastatur.</div>
+  <script src="vorschau.js"></script>
+</body>
+</html>

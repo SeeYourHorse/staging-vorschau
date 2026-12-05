@@ -1,0 +1,138 @@
+/* W15 Sneak Peek: Einstieg im ruhigen, zentrierten Stil (Startseite, Höfe, Dienstleister).
+   Nutzt nur die Farben und Schriften aus site.css, Hell und Dunkel kommen von dort. */
+.sp-held{text-align:center;padding-top:40px;}
+.sp-held .s-in{max-width:980px;}
+.ux-held.sp-held .s-in{display:block;}
+.sp-held .ux-label{text-align:center;}
+.sp-held h1{font-size:clamp(44px,7.5vw,88px);letter-spacing:-.03em;margin:10px auto 0;}
+.sp-held h1 .zweit{display:block;font-size:.42em;letter-spacing:-.01em;color:var(--muted);margin-top:10px;}
+.sp-unter{max-width:34ch;margin:18px auto 0;font-size:clamp(18px,2.3vw,24px);line-height:1.4;color:var(--muted);font-weight:500;}
+
+/* Umschalter: „Ich bin“ als kleiner Titel über den drei Optionen */
+.sp-ichbin{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:26px;}
+.sp-ichbin-titel{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted);}
+.sp-ichbin-wahl{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:4px;border-radius:999px;background:var(--border-soft);font-size:15px;}
+.sp-ichbin a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap;}
+.sp-ichbin a[aria-current="page"]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+.sp-ichbin a:hover{text-decoration:underline;text-underline-offset:3px;}
+.sp-ichbin a[aria-current="page"]:hover{text-decoration:none;}
+@media (max-width:420px){ .sp-ichbin a{padding:0 12px;} }
+
+.sp-aktionen{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px;margin:36px auto 0;}
+.sp-karte{flex:1 1 220px;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:var(--card);color:var(--ink);border:1px solid var(--border-soft);text-align:left;text-decoration:none;box-shadow:0 10px 30px -18px var(--shadow);transition:transform .25s ease;}
+.sp-karte:hover{transform:translateY(-3px);}
+.sp-karte b{display:block;font-size:17px;}
+.sp-karte small{display:block;font-size:13px;color:var(--muted);}
+.sp-karte .sp-txt{flex:1;min-width:0;}
+.sp-karte .sp-pfeil{font-size:20px;color:var(--muted);}
+.sp-ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--green-tint);color:var(--accent);display:flex;align-items:center;justify-content:center;}
+.sp-ic .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sp-karte.sp-haupt{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 14px 30px -14px rgba(70,86,49,.7);}
+.sp-karte.sp-haupt small,.sp-karte.sp-haupt .sp-pfeil{color:rgba(255,255,255,.88);}
+.sp-karte.sp-haupt .sp-ic{background:rgba(255,255,255,.16);color:#fff;}
+
+/* Geräte mit echten Bildern aus der Demo der App */
+.sp-geraete{position:relative;display:flex;justify-content:center;align-items:flex-end;margin:72px auto 0;padding-bottom:48px;}
+.sp-geraete::before{content:"";position:absolute;left:50%;top:46%;width:min(900px,100%);height:420px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(70,86,49,.22),transparent);filter:blur(20px);pointer-events:none;}
+.sp-geraete figure{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;}
+.sp-geraete figcaption{margin-top:20px;font-size:14px;font-weight:600;color:var(--muted);}
+.sp-geraete img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;}
+.sp-laptop{margin-right:-64px!important;}
+.sp-laptop .sp-schirm{width:520px;height:337px;border-radius:18px 18px 4px 4px;background:#0E0F0C;padding:8px 8px 4px;box-sizing:border-box;}
+.sp-laptop .sp-schirm img{border-radius:10px 10px 2px 2px;object-position:top left;}
+.sp-laptop .sp-sockel{width:604px;height:16px;border-radius:2px 2px 16px 16px;background:linear-gradient(#E4E1DA,#B9B5AC 70%,#8F8B82);box-shadow:0 30px 50px -20px rgba(23,25,19,.5);}
+.sp-handy{z-index:2;margin-bottom:-8px!important;}
+.sp-handy .sp-schirm{width:224px;height:478px;border-radius:44px;background:#0E0F0C;padding:8px;box-sizing:border-box;box-shadow:0 50px 80px -30px rgba(23,25,19,.65);}
+.sp-handy .sp-schirm img{border-radius:36px;}
+.sp-tablet{margin-left:-52px!important;}
+.sp-tablet .sp-schirm{width:284px;height:404px;border-radius:26px;background:#0E0F0C;padding:10px;box-sizing:border-box;box-shadow:0 40px 70px -30px rgba(23,25,19,.55);}
+.sp-tablet .sp-schirm img{border-radius:17px;}
+.sp-geraete.sp-einzeln .sp-laptop{margin-right:0!important;}
+@media (min-width:821px) and (max-width:1080px){
+  .sp-laptop{margin-right:-52px!important;}
+  .sp-laptop .sp-schirm{width:420px;height:272px;}
+  .sp-laptop .sp-sockel{width:488px;height:13px;}
+  .sp-handy .sp-schirm{width:180px;height:384px;border-radius:36px;padding:7px;}
+  .sp-handy .sp-schirm img{border-radius:29px;}
+  .sp-tablet{margin-left:-42px!important;}
+  .sp-tablet .sp-schirm{width:228px;height:324px;border-radius:22px;padding:8px;}
+  .sp-tablet .sp-schirm img{border-radius:14px;}
+}
+@media (max-width:820px){
+  .sp-geraete{flex-wrap:wrap;margin-top:48px;}
+  .sp-laptop{flex-basis:100%;margin:0 0 28px!important;}
+  .sp-laptop .sp-schirm{width:min(320px,86vw);height:auto;aspect-ratio:1.6;}
+  .sp-laptop .sp-sockel{width:min(370px,96vw);height:11px;}
+  .sp-handy{margin:0!important;}
+  .sp-handy .sp-schirm{width:148px;height:316px;border-radius:30px;padding:6px;}
+  .sp-handy .sp-schirm img{border-radius:25px;}
+  .sp-tablet{margin:0 0 0 -22px!important;}
+  .sp-tablet .sp-schirm{width:186px;height:266px;border-radius:18px;padding:7px;}
+  .sp-tablet .sp-schirm img{border-radius:12px;}
+}
+
+/* Gesperrte Kacheln: mehr sehen nur mit Freigabe */
+.sp-zentriert{text-align:center;}
+.sp-zentriert .s-kopf{margin-left:auto;margin-right:auto;}
+.sp-gesperrt{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:36px;}
+.sp-gesperrt div{border-radius:24px;padding:32px 22px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:8px;}
+.sp-gesperrt .ico{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;}
+.sp-gesperrt b{font-family:var(--display);font-size:19px;}
+.sp-gesperrt small{font-size:15px;color:var(--muted);}
+.sp-umfrage [hidden]{display:none!important;}
+.sp-umfrage .sp-knoepfe{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px;}
+.sp-umfrage .sp-hinweis{margin-top:16px;font-size:14px;color:var(--muted);}
+.sp-umfrage .sp-hinweis a{color:inherit;text-decoration:underline;}
+.sp-umfrage .sp-bald{display:inline-block;margin-top:24px;padding:12px 22px;border-radius:999px;border:1px dashed var(--border);color:var(--muted);font-weight:600;}
+
+@media (prefers-reduced-motion:reduce){.sp-karte{transition:none;}.sp-karte:hover{transform:none;}}
+
+/* Warteliste im Sneak-Peek-Stil: eine Spalte, mehr Luft, ruhige Felder.
+   W16: Rolle wieder im Formular, Knopf am Ende über die ganze Breite. */
+.warteliste .s-sub{margin-top:14px;}
+.warteliste .wform{display:grid;grid-template-columns:1fr;gap:18px;max-width:540px;margin:44px auto 0;text-align:left;}
+.warteliste .wform > .honig{position:absolute;}
+.warteliste .wl-rolle-feld legend,.warteliste .wl-label{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--auf-dunkel-2);}
+.warteliste .wl-label{margin:6px 0 -10px;}
+.warteliste .wl-rolle{margin:0;}
+.warteliste .wl-rolle label{min-height:44px;font-size:15px;}
+.warteliste .wform input#wl-email{min-width:0;height:56px;padding:0 20px;border-radius:16px;font-size:16px;}
+.warteliste .wform #wl-submit{width:100%;justify-content:center;text-align:center;height:56px;padding:0 28px;border-radius:16px;font-size:16px;}
+.warteliste .wl-mehr summary{color:var(--auf-dunkel-2);}
+.warteliste .wl-extra{gap:20px 16px;padding-top:4px;}
+.warteliste .wl-extra label{gap:8px;font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--auf-dunkel-2);}
+.warteliste .wl-extra select,.warteliste .wform .wl-extra input{height:52px;padding:0 16px;border-radius:14px;font-size:15px;}
+.warteliste .wl-ok{max-width:none;margin:0;gap:14px;font-size:14px;line-height:1.55;color:var(--auf-dunkel-2);}
+.warteliste .wl-ok:first-of-type{padding-top:20px;border-top:1px solid rgba(255,255,255,.14);}
+.warteliste .wform .wl-ok input{width:20px;height:20px;margin-top:1px;}
+.warteliste .wl-ok a{color:var(--auf-dunkel);text-decoration:underline;text-underline-offset:3px;}
+.warteliste .wl-msg{text-align:center;}
+.warteliste .fein{margin-top:28px;}
+
+/* ══ W15 Navigation: eine Auswahl statt zwei ══
+   Desktop: Die Zielgruppe wählt man in der Kopfzeile (Segment-Pille in der Mitte), der Umschalter „Ich bin“
+   im Hero erscheint nur noch auf schmalen Bildschirmen, wo die Kopfzeile keine Links zeigt.
+   Die Unterleiste wird zu einer schwebenden Glas-Pille mit den Abschnitten, der aktuelle ist markiert. */
+@media (min-width:900px){
+  .kopf-in{display:grid;grid-template-columns:1fr auto 1fr;}
+  .kopf-in > .btn{justify-self:end;}
+  .kopf-nav{gap:2px;padding:4px;border-radius:999px;background:var(--border-soft);}
+  .kopf-nav a{display:inline-flex;align-items:center;height:36px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);transition:background .2s,box-shadow .2s;}
+  .kopf-nav a:hover{background:color-mix(in srgb,var(--card) 60%,transparent);}
+  .kopf-nav a[aria-current="page"]{background:var(--card);font-weight:650;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px -8px rgba(0,0,0,.25);}
+  .sp-ichbin{display:none;}
+  .sp-held{padding-top:104px!important;}
+}
+
+.unterleiste{height:0;overflow:visible;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;}
+body.ux .unterleiste{background:none;}
+.unterleiste-in{pointer-events:auto;width:max-content;max-width:calc(100% - 32px);height:auto;margin:14px auto 0;padding:5px;gap:0;border-radius:999px;
+  background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
+  border:1px solid color-mix(in srgb,var(--border) 70%,transparent);box-shadow:0 12px 32px -16px rgba(23,25,19,.35);}
+.unterleiste b,.unterleiste .btn{display:none;}
+.unterleiste-links{gap:2px;}
+.unterleiste-links a{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted);transition:background .2s,color .2s;}
+.unterleiste-links a:hover{color:var(--ink);background:color-mix(in srgb,var(--border-soft) 70%,transparent);}
+.unterleiste-links a[aria-current]{background:var(--ink);color:var(--papier);}
+@media (max-width:899px){ .unterleiste{display:none;} }
+@media (prefers-reduced-motion:reduce){ .kopf-nav a,.unterleiste-links a{transition:none;} }
