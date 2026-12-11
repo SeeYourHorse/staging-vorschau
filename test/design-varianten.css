@@ -1,0 +1,32 @@
+/* =============================================================================
+   SeeYourHorse — Design-Varianten für die Vorschau (vorschau.html)
+   Lädt nur, wenn die Vorschau ?design=<name> setzt (Paddock.Vorschau in Script.js).
+   Die App selbst, iOS und macOS sehen diese Datei nie. „Bestand“ ist Style.css ohne Zusatz.
+
+   Neue Variante:
+   1. Block html[data-design="<name>"] anlegen, nur Tokens aus Style.css (:root) überschreiben.
+      Farben nur im hellen Modus (:not([data-theme="dark"])), sonst überdecken sie den Dunkelmodus.
+   2. In vorschau.js bei DESIGNS eintragen.
+   3. Kontrast für Text mindestens 4,5:1 (Workbook Kapitel 09).
+   Entschiedene Variante wandert danach in Style.css und Webpage/site.css (Entscheidung 9).
+   ============================================================================= */
+
+/* ── Workbook: Werte exakt nach docs/design (Workbook 26.11.2026), Entwurf ──
+   --text-muted bleibt #6C6857: Workbook-Muted #777668 erreicht auf Cream nur 4,06:1. */
+html[data-design="workbook"] {
+    --radius-card: 24px;
+    --radius-lg:   24px;
+}
+html[data-design="workbook"]:not([data-theme="dark"]) {
+    --green:       #435634;   /* Forest */
+    --green-dark:  #34452A;   /* Deep Olive */
+    --green-light: #E4E7D8;   /* Sage Mist */
+    --green-mid:   rgba(67,86,52,0.10);
+    --sage-mist:   #E4E7D8;
+    --bg-hover:    #E4E7D8;
+    --bg:          #F4F1E8;   /* Warm Cream */
+    --sand:        #DED8C5;   /* Soft Sand */
+    --card:        #FFFFFF;   /* Paper */
+    --text:        #25271F;   /* Ink */
+    --dark:        #25271F;
+}

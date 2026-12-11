@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<title>Hof · SeeYourHorse</title>
+<!-- B8b: eigene Hofseite (seeyourhorse.ch/hof/<adresse>, .htaccess leitet hierher). Inhalt nur über
+     public.hof_seite(p_slug): der Hof hat zugestimmt, ist öffentlich und hat ein Paket mit eigener Hofseite.
+     Bis die Daten da sind „noindex“; hof-seite.js nimmt das erst weg, wenn es den Hof gibt. Alle Pfade absolut. -->
+<meta name="robots" content="noindex" />
+<meta name="description" content="" />
+<link rel="stylesheet" href="/site.css?v=7fe080f208" />
+<style>
+  .hs{max-width:860px;margin:0 auto;padding:calc(var(--kopf-h, 64px) + 24px) 20px 72px;}
+  .hs-titelbild{aspect-ratio:16/6;border-radius:var(--radius-card, 18px);background:var(--beige, #efe9df) center/cover no-repeat;margin-bottom:-44px;}
+  .hs-kopf{display:flex;gap:16px;align-items:flex-start;padding:0 16px;}
+  .hs-kopf > div:last-child{padding-top:52px;min-width:0;}
+  .hs-logo{width:88px;height:88px;border-radius:20px;background:var(--bg, #fff);border:3px solid var(--bg, #fff);box-shadow:0 2px 10px rgba(0,0,0,.12);overflow:hidden;flex:none;display:grid;place-items:center;font-family:var(--display);font-size:34px;font-weight:700;}
+  .hs-logo img{width:100%;height:100%;object-fit:cover;}
+  .hs-kopf h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 4px;}
+  .hs-ort{color:var(--muted);margin:0;}
+  .hs-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px;}
+  .hs-tag{border:1px solid var(--border, #ddd);border-radius:999px;padding:4px 12px;font-size:14px;}
+  .hs-tag.frei{background:var(--green, #2f6b4f);border-color:transparent;color:#fff;}
+  .hs-aktionen{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px;}
+  .hs-block{margin-top:36px;}
+  .hs-block h2{font-family:var(--display);font-size:22px;margin:0 0 10px;}
+  .hs-block p,.hs-block li{line-height:1.65;}
+  .hs-text{white-space:pre-line;}
+  .hs-galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;}
+  .hs-galerie img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;}
+  .hs-angebot{border:1px solid var(--border, #ddd);border-radius:14px;padding:14px 16px;margin-bottom:10px;}
+  .hs-angebot strong{display:block;}
+  .hs-angebot span{color:var(--muted);font-size:14px;}
+  .hs-angebot a,.hs-kontakt a{color:var(--green-deep);text-decoration:underline;text-underline-offset:2px;}
+  .hs-hinweis{color:var(--muted);font-size:14px;margin-top:48px;}
+  .hs-leer h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,42px);margin-bottom:16px;}
+  .hs-leer p{color:var(--muted);margin-bottom:12px;line-height:1.65;}
+  .hs-leer a{color:var(--green-deep);text-decoration:underline;}
+  [hidden]{display:none !important;}
+</style>
+<script>try{var t=localStorage.getItem('syh-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script src="/site.js?v=f8c9327158" defer></script>
+<script src="/hof-seite.js?v=825a794ac9" defer></script>
+</head>
+<body>
+<!-- rahmen:kopf -->
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="kopf-in">
+    <a class="marke" href="/" aria-label="SeeYourHorse, Startseite"><span class="marke-kachel" aria-hidden="true"><span class="brandlogo"></span></span><span>SeeYourHorse</span></a>
+    <nav class="kopf-nav" aria-label="Hauptnavigation">
+      <a href="/">Für Einsteller</a>
+      <a href="/hof.html">Für Höfe</a>
+      <a href="/dienstleister.html">Für Dienstleister</a>
+    </nav>
+    <a class="btn btn-primary btn-klein" href="/#warteliste" data-wl-link>Warteliste</a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="menue" data-menue-auf><span class="sr">Menü</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+  </div>
+  <div class="menue" id="menue" hidden>
+    <nav aria-label="Hauptnavigation">
+      <a href="/">Für Einsteller</a>
+      <a href="/hof.html">Für Höfe</a>
+      <a href="/dienstleister.html">Für Dienstleister</a>
+      <a href="/#warteliste" data-wl-link>Warteliste</a>
+    </nav>
+  </div>
+</header>
+<!-- /rahmen:kopf -->
+
+<main id="inhalt" class="hs">
+  <p data-hs-laden>Hofseite wird geladen …</p>
+
+  <div class="hs-leer" data-hs-leer hidden>
+    <h1>Diese Hofseite gibt es nicht.</h1>
+    <p>Vielleicht hat der Hof die Adresse geändert oder zeigt seine Seite gerade nicht öffentlich.</p>
+    <p><a href="/hof.html">SeeYourHorse für Höfe</a> · <a href="/">Startseite</a></p>
+  </div>
+
+  <article data-hs-seite hidden>
+    <div class="hs-titelbild" data-hs-titelbild></div>
+    <div class="hs-kopf">
+      <div class="hs-logo" data-hs-logo aria-hidden="true"></div>
+      <div>
+        <h1 data-hs-name></h1>
+        <p class="hs-ort" data-hs-ort></p>
+      </div>
+    </div>
+    <div class="hs-tags" data-hs-tags></div>
+    <div class="hs-aktionen" data-hs-aktionen></div>
+
+    <section class="hs-block" data-hs-ueber hidden><h2>Über uns</h2><p class="hs-text" data-hs-ueber-text></p></section>
+    <section class="hs-block" data-hs-leistungen hidden><h2>Leistungen</h2><ul data-hs-leistungen-liste></ul></section>
+    <section class="hs-block" data-hs-angebote hidden><h2>Angebote</h2><div data-hs-angebote-liste></div></section>
+    <div data-hs-abschnitte></div>
+    <section class="hs-block" data-hs-galerie hidden><h2>Bilder</h2><div class="hs-galerie" data-hs-galerie-liste></div></section>
+    <section class="hs-block hs-kontakt" data-hs-kontakt hidden><h2>Kontakt</h2><div data-hs-kontakt-liste></div></section>
+
+    <p class="hs-hinweis">Diese Seite pflegt der Hof selbst in SeeYourHorse.</p>
+  </article>
+</main>
+
+<!-- rahmen:fuss -->
+<footer class="fuss">
+  <div class="fuss-in">
+  <div class="fuss-spalten">
+    <div class="fuss-spalte"><p class="fuss-titel"><button type="button" aria-expanded="true" data-fuss-auf>SeeYourHorse</button></p><ul><li><a href="/">Für Einsteller</a></li><li><a href="/hof.html">Für Höfe</a></li><li><a href="/dienstleister.html">Für Dienstleister</a></li></ul></div>
+    <div class="fuss-spalte"><p class="fuss-titel"><button type="button" aria-expanded="true" data-fuss-auf>Mitmachen</button></p><ul><li><a href="/#warteliste">Warteliste</a></li><li><a href="/#umfrage">Umfrage</a></li><li><a href="mailto:info@seeyourhorse.ch">Kontakt</a></li><li><a href="https://www.instagram.com/seeyourhorse/">Instagram</a></li></ul></div>
+    <div class="fuss-spalte"><p class="fuss-titel"><button type="button" aria-expanded="true" data-fuss-auf>Über uns</button></p><ul><li><a href="/ueber-uns.html">Über uns</a></li><li><a href="/islandpferde.html">Islandpferde</a></li><li data-neu-link hidden><a href="/neu.html">Was ist neu</a></li></ul></div>
+    <div class="fuss-spalte"><p class="fuss-titel"><button type="button" aria-expanded="true" data-fuss-auf>Rechtliches</button></p><ul><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="/agb.html">AGB</a></li></ul></div>
+  </div>
+  <div class="fuss-unten">
+    <span class="fuss-marke"><span class="marke-kachel klein" aria-hidden="true"><span class="brandlogo"></span></span>© 2026 SeeYourHorse · Dein Pferd gehört dir.</span>
+    <span class="fuss-wahlen">
+    <span class="fuss-wahl"><span class="fuss-label">Sprache</span> <a href="/hof-seite.html" hreflang="de" lang="de" aria-current="true">Deutsch</a> <a href="/fr.html" hreflang="fr" lang="fr">Français</a> <a href="/en.html" hreflang="en" lang="en">English</a></span>
+    <span class="fuss-wahl" role="group" aria-label="Darstellung"><span class="fuss-label">Darstellung</span>
+      <button type="button" data-thema="auto">Automatisch</button> <button type="button" data-thema="light">Hell</button> <button type="button" data-thema="dark">Dunkel</button></span>
+    </span>
+  </div>
+  </div>
+</footer>
+<!-- /rahmen:fuss -->
+</body>
+</html>
