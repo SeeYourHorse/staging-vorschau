@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Einladung · SeeYourHorse</title>
+<meta name="description" content="Einladung zu SeeYourHorse: Code und Anleitung." />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://seeyourhorse.ch/go/" />
+<link rel="stylesheet" href="/site.css" />
+<style>
+  .go-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 2rem; letter-spacing: .12em; padding: .6em 1em; border: 1px solid var(--line, #d9d9d9); border-radius: 12px; display: inline-block; margin: 1rem 0; user-select: all; }
+  .go-steps { text-align: left; max-width: 34rem; margin: 1.5rem auto; }
+  .go-steps li { margin: .4rem 0; }
+  .go-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+  .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="/" aria-label="SeeYourHorse Startseite">
+      <span class="brandlogo nav-logo"></span>
+      <span class="word">SeeYourHorse</span>
+    </a>
+  </div>
+</header>
+<main id="top">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="state" style="text-align:center;">
+        <h1 id="go-titel">Einladung</h1>
+        <p id="go-text">Öffne den Link auf dem Gerät, auf dem SeeYourHorse installiert ist.</p>
+        <div class="go-code" id="go-code" hidden></div>
+        <div class="go-actions" id="go-actions" hidden>
+          <a class="btn btn-primary" id="go-open" href="#">In der App öffnen</a>
+          <button class="btn" id="go-copy" type="button">Code kopieren</button>
+          <a class="btn" id="go-store" href="#" aria-disabled="true">App laden, Link folgt</a>
+        </div>
+        <ol class="go-steps" id="go-steps" hidden></ol>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  // Format: https://seeyourhorse.ch/go#t=join&code=INV-XXXX-XXXX  (Hof lädt Einsteller ein)
+  //         https://seeyourhorse.ch/go#t=hofinvite&code=HOF-XXXX-XXXX  (Einsteller lädt Hof ein)
+  var p = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  var kind = p.get('t'), code = (p.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (!code || (kind !== 'join' && kind !== 'hofinvite')) return;
+
+  var hofInvite = kind === 'hofinvite';
+  document.getElementById('go-titel').textContent = hofInvite ? 'Dein Hof ist eingeladen' : 'Du bist eingeladen';
+  document.getElementById('go-text').textContent = hofInvite
+    ? 'Ein Einsteller möchte sein Pferd mit eurem Hof verbinden. Das ist der Code dafür:'
+    : 'Dein Hof hat dich zu SeeYourHorse eingeladen. Das ist dein Code:';
+  var c = document.getElementById('go-code'); c.textContent = code; c.hidden = false;
+  document.getElementById('go-actions').hidden = false;
+
+  var scheme = 'seeyourhorse://' + kind + '/' + encodeURIComponent(code);
+  document.getElementById('go-open').setAttribute('href', scheme);
+  document.getElementById('go-copy').addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () {
+      document.getElementById('go-copy').textContent = 'Code kopiert';
+    });
+  });
+
+  var steps = document.getElementById('go-steps');
+  steps.innerHTML = hofInvite
+    ? '<li>Registriert euch in der App als Hof.</li><li>Gebt den Code unter Einsteller, Einladung einlösen ein.</li><li>Der Einsteller und seine freigegebenen Pferde sind dann mit eurem Hof verbunden.</li>'
+    : '<li>App öffnen und mit einem Einsteller-Konto anmelden oder registrieren.</li><li>Unter Mein Hof, Hof verbinden den Code eingeben.</li><li>Danach siehst du Aushang, Nachrichten sowie Platz und Halle deines Hofs.</li>';
+  steps.hidden = false;
+
+  // Auf Mobilgeräten die App direkt versuchen zu öffnen. Ohne installierte App passiert nichts,
+  // die Seite bleibt mit Code und Anleitung stehen.
+  if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) setTimeout(function () { location.href = scheme; }, 400);
+})();
+</script>
+</body>
+</html>
