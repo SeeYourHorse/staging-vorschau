@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Vorschau der Web-App im Geräterahmen: iPhone, iPad (hoch/quer) und MacBook.
+     /app/vorschau.html  zeigt /app/ (Team: Änderungen ansehen, Design wählen)
+     /test/rahmen.html   zeigt /test/ (W14: Testversion für Einsteller, ohne Design-Auswahl)
+     Auf Staging (staging.seeyourhorse.ch) zeigt sie den zuletzt gepushten Branch.
+     Alle Einstellungen stehen nur in der Adresse (?geraet=…&lage=…&design=…&thema=…),
+     der Link lässt sich also weitergeben. Logik in vorschau.js, Varianten in design-varianten.css.
+     Kopiert von scripts/pwa-bauen.sh. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <title>SeeYourHorse Vorschau</title>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <style>
+    :root { --bg: #ECE8DD; --bg2: #F6F3EC; --karte: rgba(255,255,255,.82); --text: #23261F; --leise: #73766A; --gruen: #46552F; --gruen-hell: #E6EADB; --rand: rgba(35,38,31,.09); --rahmen: #1C1E19; --alu: #C9CBCE; --alu-dunkel: #A2A5AA; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: radial-gradient(1200px 700px at 50% 35%, var(--bg2), var(--bg)); color: var(--text); font: 14px/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; overflow: hidden; }
+    button { font: inherit; color: inherit; }
+    /* Schwebende Leiste: Marke links, Gerät in der Mitte, Aktionen rechts */
+    .leiste { margin: 14px auto 0; display: flex; align-items: center; gap: 6px; padding: 6px; background: var(--karte); border: 1px solid var(--rand); border-radius: 999px; box-shadow: 0 8px 28px rgba(35,38,31,.08); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); max-width: calc(100% - 24px); }
+    .marke { display: flex; align-items: center; gap: 9px; padding: 0 12px 0 4px; font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .marke img { width: 28px; height: 28px; border-radius: 8px; display: block; }
+    .marke small { padding: 2px 8px; border-radius: 999px; background: var(--gruen-hell); color: var(--gruen); font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .trenner { width: 1px; height: 22px; background: var(--rand); margin: 0 4px; }
+    .gruppe { display: flex; align-items: center; gap: 4px; }
+    .gruppe[hidden] { display: none; }
+    .seg { display: inline-flex; gap: 2px; padding: 3px; background: rgba(35,38,31,.05); border-radius: 999px; }
+    .seg button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; color: var(--leise); font-size: 13px; font-weight: 500; padding: 7px 14px; min-height: 34px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; }
+    .seg button:hover { color: var(--text); }
+    .seg button[aria-pressed="true"] { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(35,38,31,.14); }
+    .seg svg, .knopf svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .knopf { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--leise); cursor: pointer; text-decoration: none; transition: background .15s, color .15s; }
+    .knopf:hover { background: rgba(35,38,31,.06); color: var(--text); }
+    .knopf.dreht svg { animation: drehen .6s ease; }
+    @keyframes drehen { to { transform: rotate(360deg); } }
+    .seg button:focus-visible, .knopf:focus-visible { outline: 2px solid var(--gruen); outline-offset: 2px; }
+    .buehne { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .geraet { flex: none; display: flex; flex-direction: column; align-items: center; transform-origin: center center; }
+    .bildschirm { background: var(--rahmen); padding: 12px; border-radius: 56px; box-shadow: 0 0 0 1.5px #3A3C37, 0 30px 80px rgba(35,38,31,.22), 0 8px 20px rgba(35,38,31,.12); }
+    .geraet iframe { display: block; border: 0; border-radius: 44px; background: #F3F1EA; }
+    .geraet.ipad .bildschirm { border-radius: 38px; padding: 20px; }
+    .geraet.ipad iframe { border-radius: 18px; }
+    .geraet.mac .bildschirm { position: relative; padding: 22px 16px 16px; border-radius: 22px 22px 6px 6px; }
+    .geraet.mac .bildschirm::before { content: ""; position: absolute; top: 8px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #3A3D36; }
+    .geraet.mac iframe { border-radius: 4px; }
+    .sockel { display: none; }
+    .geraet.mac .sockel { display: block; position: relative; width: calc(100% + 140px); height: 22px; background: linear-gradient(var(--alu), var(--alu-dunkel)); border-radius: 2px 2px 18px 18px; box-shadow: 0 18px 30px rgba(0,0,0,.16); }
+    .geraet.mac .sockel::before { content: ""; position: absolute; top: 0; left: 50%; width: 180px; height: 9px; margin-left: -90px; background: var(--alu-dunkel); border-radius: 0 0 10px 10px; }
+    .fuss { text-align: center; color: var(--leise); font-size: 12px; padding: 0 16px 12px; }
+    .fuss kbd { font: inherit; font-size: 11px; padding: 1px 6px; border: 1px solid var(--rand); border-bottom-width: 2px; border-radius: 5px; background: #fff; }
+    .fuss .stand { opacity: .7; }
+    @media (max-width: 760px) { .seg .text { display: none; } .marke .wort { display: none; } }
+    @media (prefers-reduced-motion: no-preference) { .geraet { transition: transform 220ms ease; } }
+    @media (prefers-reduced-motion: reduce) { .knopf.dreht svg { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="leiste" role="toolbar" aria-label="Vorschau">
+    <div class="marke"><img src="icons/icon-192.png" alt=""><span class="wort">SeeYourHorse</span> <small id="marke">Vorschau</small></div>
+    <div class="trenner" aria-hidden="true"></div>
+    <div class="gruppe"><div class="seg" role="group" aria-label="Gerät" id="w-geraet"></div></div>
+    <div class="gruppe" id="g-lage" hidden><div class="seg" role="group" aria-label="Lage" id="w-lage"></div></div>
+    <div class="gruppe" id="g-design" hidden><div class="seg" role="group" aria-label="Design" id="w-design"></div></div>
+    <div class="gruppe" id="g-thema" hidden><div class="seg" role="group" aria-label="Darstellung" id="w-thema"></div></div>
+    <div class="trenner" aria-hidden="true"></div>
+    <div class="gruppe">
+      <button type="button" class="knopf" id="neu-laden" title="Neu laden (R)" aria-label="Neu laden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      <a class="knopf" id="vollbild" href="./" target="_top" title="Im ganzen Fenster öffnen (F)" aria-label="Im ganzen Fenster öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></a>
+    </div>
+  </div>
+  <div class="buehne" id="buehne">
+    <div class="geraet iphone" id="geraet">
+      <div class="bildschirm"><iframe id="app" aria-label="SeeYourHorse" src="./?im_rahmen=1" width="393" height="852"></iframe></div>
+      <div class="sockel" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="fuss"><kbd>1</kbd> iPhone · <kbd>2</kbd> iPad · <kbd>3</kbd> MacBook · <kbd>R</kbd> neu laden <span class="stand" id="stand"></span></div>
+  <script src="vorschau.js"></script>
+</body>
+</html>

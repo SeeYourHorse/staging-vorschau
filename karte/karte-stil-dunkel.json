@@ -1,0 +1,722 @@
+{
+  "version": 8,
+  "name": "SeeYourHorse Landschaft dunkel",
+  "glyphs": "https://seeyourhorse.ch/karte/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "basis": {
+      "type": "vector",
+      "url": "pmtiles://https://seeyourhorse.ch/karte/dach.pmtiles",
+      "attribution": "© OpenStreetMap"
+    },
+    "hoehen": {
+      "type": "vector",
+      "url": "pmtiles://https://seeyourhorse.ch/karte/hoehenlinien.pmtiles",
+      "attribution": "Höhen © Copernicus"
+    }
+  },
+  "layers": [
+    {
+      "id": "grund",
+      "type": "background",
+      "paint": {
+        "background-color": "#23271C"
+      }
+    },
+    {
+      "id": "land",
+      "type": "fill",
+      "source": "basis",
+      "source-layer": "earth",
+      "paint": {
+        "fill-color": "#23271C"
+      }
+    },
+    {
+      "id": "acker",
+      "type": "fill",
+      "source": "basis",
+      "source-layer": "landcover",
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "farmland"
+      ],
+      "paint": {
+        "fill-color": "#262A1E"
+      }
+    },
+    {
+      "id": "siedlung-flaeche",
+      "type": "fill",
+      "source": "basis",
+      "source-layer": "landcover",
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "urban_area"
+      ],
+      "paint": {
+        "fill-color": "#2C3023"
+      }
+    },
+    {
+      "id": "siedlung",
+      "type": "fill",
+      "source": "basis",
+      "source-layer": "landuse",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "residential",
+            "industrial",
+            "commercial",
+            "retail",
+            "neighbourhood",
+            "urban_area"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#2C3023"
+      }
+    },
+    {
+      "id": "wiese-bedeckung",
+      "type": "fill",
+      "source": "basis",
+      "source-layer": "landcover",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "grassland",
+            "scrub"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#3B4629",
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "wiese",
+      "type": "fill",
+      "source": "basis",
+      "source-layer": "landuse",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "grass",
+            "meadow",
+            "park",
+            "village_green",
+            "recreation_ground",
+            "allotments",
+            "orchard",
+            "vineyard",
+            "nature_reserve",
+            "golf_course",
+            "pitch"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#3B4629",
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "wald-bedeckung",
+      "type": "fill",
+      "source": "basis",
+      "source-layer": "landcover",
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "forest"
+      ],
+      "paint": {
+        "fill-color": "#465631",
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "wald",
+      "type": "fill",
+      "source": "basis",
+      "source-layer": "landuse",
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "wood",
+            "forest"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#465631",
+        "fill-opacity": 0.6
+      }
+    },
+    {
+      "id": "wasser",
+      "type": "fill",
+      "source": "basis",
+      "source-layer": "water",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "paint": {
+        "fill-color": "#34464D"
+      }
+    },
+    {
+      "id": "wasser-linie",
+      "type": "line",
+      "source": "basis",
+      "source-layer": "water",
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "LineString"
+      ],
+      "minzoom": 9,
+      "paint": {
+        "line-color": "#4A5F67",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.6,
+          14,
+          2.2
+        ]
+      }
+    },
+    {
+      "id": "hoehenlinien",
+      "type": "line",
+      "source": "hoehen",
+      "source-layer": "hoehenlinien",
+      "minzoom": 11,
+      "filter": [
+        "!=",
+        [
+          "%",
+          [
+            "to-number",
+            [
+              "get",
+              "ele"
+            ],
+            0
+          ],
+          100
+        ],
+        0
+      ],
+      "paint": {
+        "line-color": "#5D5845",
+        "line-opacity": 0.7,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0.3,
+          15,
+          0.7
+        ]
+      }
+    },
+    {
+      "id": "hoehenlinien-100",
+      "type": "line",
+      "source": "hoehen",
+      "source-layer": "hoehenlinien",
+      "minzoom": 10,
+      "filter": [
+        "==",
+        [
+          "%",
+          [
+            "to-number",
+            [
+              "get",
+              "ele"
+            ],
+            0
+          ],
+          100
+        ],
+        0
+      ],
+      "paint": {
+        "line-color": "#5D5845",
+        "line-opacity": 0.7,
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.5,
+          15,
+          1.1
+        ]
+      }
+    },
+    {
+      "id": "wege",
+      "type": "line",
+      "source": "basis",
+      "source-layer": "roads",
+      "minzoom": 12,
+      "filter": [
+        "any",
+        [
+          "==",
+          [
+            "get",
+            "kind"
+          ],
+          "path"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kind_detail"
+          ],
+          [
+            "literal",
+            [
+              "track",
+              "path",
+              "bridleway",
+              "footway",
+              "cycleway"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt"
+      },
+      "paint": {
+        "line-color": "#6A6754",
+        "line-dasharray": [
+          2,
+          1.6
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.6,
+          15,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "nebenstrassen",
+      "type": "line",
+      "source": "basis",
+      "source-layer": "roads",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kind"
+          ],
+          "minor_road"
+        ],
+        [
+          "!",
+          [
+            "any",
+            [
+              "==",
+              [
+                "get",
+                "kind"
+              ],
+              "path"
+            ],
+            [
+              "in",
+              [
+                "get",
+                "kind_detail"
+              ],
+              [
+                "literal",
+                [
+                  "track",
+                  "path",
+                  "bridleway",
+                  "footway",
+                  "cycleway"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#77735F",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0.5,
+          15,
+          3
+        ]
+      }
+    },
+    {
+      "id": "hauptstrassen-rand",
+      "type": "line",
+      "source": "basis",
+      "source-layer": "roads",
+      "minzoom": 7,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "highway",
+            "major_road"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#23271C",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          1,
+          15,
+          8
+        ]
+      }
+    },
+    {
+      "id": "hauptstrassen",
+      "type": "line",
+      "source": "basis",
+      "source-layer": "roads",
+      "minzoom": 7,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "highway",
+            "major_road"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#77735F",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.6,
+          15,
+          6
+        ]
+      }
+    },
+    {
+      "id": "gewaesser-namen",
+      "type": "symbol",
+      "source": "basis",
+      "source-layer": "water",
+      "minzoom": 9,
+      "filter": [
+        "all",
+        [
+          "has",
+          "name"
+        ],
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:de"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Inter Regular"
+        ],
+        "text-size": 11,
+        "text-letter-spacing": 0.05
+      },
+      "paint": {
+        "text-color": "#A9C1C9",
+        "text-halo-color": "#23271C",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "see-namen",
+      "type": "symbol",
+      "source": "basis",
+      "source-layer": "water",
+      "minzoom": 8,
+      "filter": [
+        "all",
+        [
+          "has",
+          "name"
+        ],
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:de"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Inter Regular"
+        ],
+        "text-size": 11
+      },
+      "paint": {
+        "text-color": "#A9C1C9",
+        "text-halo-color": "#23271C",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "ortsteile",
+      "type": "symbol",
+      "source": "basis",
+      "source-layer": "places",
+      "minzoom": 12,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "neighbourhood",
+            "macrohood"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:de"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Inter Regular"
+        ],
+        "text-size": 10,
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.08
+      },
+      "paint": {
+        "text-color": "#DCD5C3",
+        "text-halo-color": "#23271C",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "orte",
+      "type": "symbol",
+      "source": "basis",
+      "source-layer": "places",
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "locality"
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:de"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Inter Medium"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          10,
+          12,
+          13,
+          15,
+          14
+        ],
+        "symbol-sort-key": [
+          "coalesce",
+          [
+            "get",
+            "min_zoom"
+          ],
+          15
+        ],
+        "text-padding": 4
+      },
+      "paint": {
+        "text-color": "#DCD5C3",
+        "text-halo-color": "#23271C",
+        "text-halo-width": 1.4
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "TEAMID.de.paddock.Paddock"
+        ],
+        "components": [
+          {
+            "/": "/go",
+            "comment": "Einladungslinks"
+          },
+          {
+            "/": "/go/*"
+          },
+          {
+            "/": "/app",
+            "comment": "BP6: Buchungslink der Hof-Website (#/hof/<slug>/buchen)"
+          },
+          {
+            "/": "/app/*"
+          }
+        ]
+      }
+    ]
+  }
+}
